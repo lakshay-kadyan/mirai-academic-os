@@ -8,10 +8,10 @@ insert into public.campuses (id, name, city, head, students) values
   ('pun', 'Pune Campus', 'Pune', 'Vikas Joshi', 74);
 
 insert into public.batches (id, name, campus_id, semester, students, start_date, end_date) values
-  ('b1', 'BLR-CS-2026 A', 'blr', 'Semester 1', 72, '2026-08-03', '2026-12-18'),
-  ('b2', 'BLR-AI-2025 B', 'blr', 'Semester 3', 70, '2026-08-03', '2026-12-18'),
-  ('b3', 'HYD-CS-2026 A', 'hyd', 'Semester 1', 96, '2026-08-03', '2026-12-18'),
-  ('b4', 'PUN-CS-2026 A', 'pun', 'Semester 1', 74, '2026-08-03', '2026-12-18');
+  ('b1', 'BLR-CS-2026 A', 'blr', 'Semester 1', 72, '2026-08-17', '2027-01-01'),
+  ('b2', 'BLR-AI-2025 B', 'blr', 'Semester 3', 70, '2026-08-17', '2027-01-01'),
+  ('b3', 'HYD-CS-2026 A', 'hyd', 'Semester 1', 96, '2026-08-17', '2027-01-01'),
+  ('b4', 'PUN-CS-2026 A', 'pun', 'Semester 1', 74, '2026-08-17', '2027-01-01');
 
 insert into public.faculty (id, name, email, campus_id, weekly_capacity, specialty) values
   ('f1', 'Dr. Priya Nair', 'priya.nair@mirai.demo', 'blr', 12, 'Chemistry'),
@@ -27,20 +27,20 @@ insert into public.faculty (id, name, email, campus_id, weekly_capacity, special
   ('f11', 'Shreya Kulkarni', 'shreya.k@mirai.demo', 'pun', 8, 'Communication');
 
 insert into public.subjects (id, code, name, campus_id, batch_id, faculty_id, start_date, target_date, exam_date) values
-  ('s-math', 'MATH-101', 'Mathematics', 'blr', 'b1', 'f2', '2026-08-03', '2026-11-26', '2026-12-03'),
-  ('s-phy', 'PHY-101', 'Physics', 'blr', 'b1', 'f3', '2026-08-03', '2026-11-26', '2026-12-05'),
-  ('s-chem', 'CHEM-101', 'Chemistry', 'blr', 'b1', 'f1', '2026-08-03', '2026-11-26', '2026-12-07'),
-  ('s-cs', 'CS-101', 'Programming', 'blr', 'b1', 'f4', '2026-08-03', '2026-11-26', '2026-12-09'),
-  ('s-eng', 'ENG-101', 'Communication Skills', 'blr', 'b1', 'f5', '2026-08-03', '2026-11-26', '2026-12-11'),
-  ('s-dsa', 'CS-201', 'Data Structures', 'blr', 'b2', 'f4', '2026-08-03', '2026-11-26', '2026-12-04'),
-  ('s-stat', 'STAT-201', 'Probability & Statistics', 'blr', 'b2', 'f2', '2026-08-03', '2026-11-26', '2026-12-08'),
-  ('s-ml', 'AI-201', 'Machine Learning Basics', 'blr', 'b2', 'f6', '2026-08-03', '2026-11-26', '2026-12-10'),
-  ('s-math-h', 'MATH-101', 'Mathematics', 'hyd', 'b3', 'f7', '2026-08-03', '2026-11-26', '2026-12-03'),
-  ('s-phy-h', 'PHY-101', 'Physics', 'hyd', 'b3', 'f8', '2026-08-03', '2026-11-26', '2026-12-05'),
-  ('s-cs-h', 'CS-101', 'Programming', 'hyd', 'b3', 'f9', '2026-08-03', '2026-11-26', '2026-12-09'),
-  ('s-chem-p', 'CHEM-101', 'Chemistry', 'pun', 'b4', 'f10', '2026-08-03', '2026-11-26', '2026-12-07'),
-  ('s-math-p', 'MATH-101', 'Mathematics', 'pun', 'b4', 'f10', '2026-08-03', '2026-11-26', '2026-12-03'),
-  ('s-eng-p', 'ENG-101', 'Communication Skills', 'pun', 'b4', 'f11', '2026-08-03', '2026-11-26', '2026-12-11');
+  ('s-math', 'MATH-101', 'Mathematics', 'blr', 'b1', 'f2', '2026-08-17', '2026-12-10', '2026-12-17'),
+  ('s-phy', 'PHY-101', 'Physics', 'blr', 'b1', 'f3', '2026-08-17', '2026-12-10', '2026-12-19'),
+  ('s-chem', 'CHEM-101', 'Chemistry', 'blr', 'b1', 'f1', '2026-08-17', '2026-12-10', '2026-12-21'),
+  ('s-cs', 'CS-101', 'Programming', 'blr', 'b1', 'f4', '2026-08-17', '2026-12-10', '2026-12-23'),
+  ('s-eng', 'ENG-101', 'Communication Skills', 'blr', 'b1', 'f5', '2026-08-17', '2026-12-10', '2026-12-25'),
+  ('s-dsa', 'CS-201', 'Data Structures', 'blr', 'b2', 'f4', '2026-08-17', '2026-12-10', '2026-12-18'),
+  ('s-stat', 'STAT-201', 'Probability & Statistics', 'blr', 'b2', 'f2', '2026-08-17', '2026-12-10', '2026-12-22'),
+  ('s-ml', 'AI-201', 'Machine Learning Basics', 'blr', 'b2', 'f6', '2026-08-17', '2026-12-10', '2026-12-24'),
+  ('s-math-h', 'MATH-101', 'Mathematics', 'hyd', 'b3', 'f7', '2026-08-17', '2026-12-10', '2026-12-17'),
+  ('s-phy-h', 'PHY-101', 'Physics', 'hyd', 'b3', 'f8', '2026-08-17', '2026-12-10', '2026-12-19'),
+  ('s-cs-h', 'CS-101', 'Programming', 'hyd', 'b3', 'f9', '2026-08-17', '2026-12-10', '2026-12-23'),
+  ('s-chem-p', 'CHEM-101', 'Chemistry', 'pun', 'b4', 'f10', '2026-08-17', '2026-12-10', '2026-12-21'),
+  ('s-math-p', 'MATH-101', 'Mathematics', 'pun', 'b4', 'f10', '2026-08-17', '2026-12-10', '2026-12-17'),
+  ('s-eng-p', 'ENG-101', 'Communication Skills', 'pun', 'b4', 'f11', '2026-08-17', '2026-12-10', '2026-12-25');
 
 insert into public.topics (subject_id, id, unit, name, planned_hours, pct, exam_scope, position) values
   ('s-math', 'limits-and-continuity', 'Calculus', 'Limits and Continuity', 4, 100, true, 0),
@@ -218,26 +218,26 @@ insert into public.slots (subject_id, id, day, start, hours) values
   ('s-eng-p', 'sl-3-14:00', 3, '14:00', 2);
 
 insert into public.holidays (id, date, name, campus_id) values
-  ('h1', '2026-10-20', 'Vijayadashami', 'all'),
-  ('h2', '2026-11-08', 'Diwali', 'all'),
-  ('h3', '2026-11-09', 'Diwali break', 'all'),
-  ('h4', '2026-11-14', 'Campus fest day', 'blr'),
-  ('h5', '2026-11-24', 'Guru Nanak Jayanti', 'all'),
-  ('h6', '2026-12-25', 'Christmas', 'all');
+  ('h1', '2026-11-03', 'Vijayadashami', 'all'),
+  ('h2', '2026-11-22', 'Diwali', 'all'),
+  ('h3', '2026-11-23', 'Diwali break', 'all'),
+  ('h4', '2026-11-28', 'Campus fest day', 'blr'),
+  ('h5', '2026-12-08', 'Guru Nanak Jayanti', 'all'),
+  ('h6', '2027-01-08', 'Christmas', 'all');
 
 insert into public.sessions (id, subject_id, faculty_id, date, status, source, hours, activities, homework, summary, notes) values
-  ('ss1', 's-chem', 'f1', '2026-09-21', 'verified', 'seed', 2, 'Timeline discussion, two numerical problems', 'Read Chapter 2', 'Completed atomic models from Dalton to Bohr.', null),
-  ('ss2', 's-chem', 'f1', '2026-09-28', 'verified', 'seed', 2, 'Aufbau practice, five configurations written', 'Periodic table worksheet', 'Finished electronic configuration; began periodic trends.', '{"keyConcepts":["Aufbau principle","Hund''s rule","Pauli exclusion principle"],"detail":["Orbitals fill from lowest to highest energy.","Electrons occupy degenerate orbitals singly before pairing."],"examples":["Fe: [Ar] 3d6 4s2","Cu: [Ar] 3d10 4s1 (exception)"],"sources":["Faculty-provided slides","Approved textbook: Chemistry Fundamentals, Ch. 3"]}'::jsonb),
-  ('ss3', 's-chem', 'f1', '2026-10-01', 'missed', 'seed', 0, '', '', 'Session not held; faculty on leave.', null),
-  ('ss4', 's-chem', 'f1', '2026-10-05', 'pending', 'seed', 2, '', '', 'Class held but the record has not been verified.', null),
-  ('ss5', 's-chem', 'f1', '2026-10-08', 'verified', 'seed', 2, 'Trend graphs, three worked examples', 'Ionic compound formation exercises', 'Finished periodic trends; introduced ionic bonding.', '{"keyConcepts":["Ionization energy","Electronegativity","Ionic bond formation"],"detail":["Ionization energy increases across a period and decreases down a group.","Ionic bonds form through electron transfer between metals and non-metals."],"examples":["NaCl formation","MgO lattice discussion"],"sources":["Faculty-provided slides","Approved textbook: Chemistry Fundamentals, Ch. 4"]}'::jsonb),
-  ('ss6', 's-math', 'f2', '2026-10-07', 'verified', 'seed', 2, 'Cofactor expansion drills', 'Problem set 6', 'Completed determinants and properties.', null),
-  ('ss7', 's-math', 'f2', '2026-10-09', 'verified', 'seed', 1, 'Characteristic polynomial examples', 'Find eigenvalues of three 2x2 matrices', 'Introduced eigenvalues and the characteristic equation.', '{"keyConcepts":["Characteristic equation","Eigenvalue and eigenvector","det(A − λI) = 0"],"detail":["An eigenvector keeps its direction under the transformation.","Eigenvalues are roots of the characteristic polynomial."],"examples":["A = [[2,1],[1,2]] gives λ = 1, 3"],"sources":["Faculty-provided slides","Approved textbook: Linear Algebra Essentials, Ch. 5"]}'::jsonb),
-  ('ss8', 's-phy', 'f3', '2026-10-08', 'verified', 'seed', 2, 'Young''s double slit demonstration', 'Numericals on fringe width', 'Covered coherence and Young''s double slit.', '{"keyConcepts":["Coherent sources","Path difference","Fringe width β = λD/d"],"detail":["Constructive interference occurs when path difference is an integer multiple of λ."],"examples":["Fringe width for λ = 600 nm"],"sources":["Faculty-provided slides","Approved textbook: University Physics, Ch. 35"]}'::jsonb),
-  ('ss9', 's-cs', 'f4', '2026-10-09', 'verified', 'seed', 3, 'Built a BankAccount class live', 'Implement a Student class', 'Classes, constructors and instance methods.', '{"keyConcepts":["Class vs object","__init__ constructor","Instance methods"],"detail":["Classes bundle data and behaviour.","self refers to the current instance."],"examples":["BankAccount with deposit/withdraw"],"sources":["Faculty-provided slides","Approved reference: Python Docs, Classes tutorial"]}'::jsonb),
-  ('ss10', 's-stat', 'f2', '2026-10-06', 'missed', 'seed', 0, '', '', 'Session not held.', null),
-  ('ss11', 's-cs-h', 'f9', '2026-10-08', 'missed', 'seed', 0, '', '', 'Session not held.', null),
-  ('ss12', 's-stat', 'f2', '2026-10-08', 'pending', 'seed', 2, '', '', 'Awaiting verification.', null);
+  ('ss1', 's-chem', 'f1', '2026-10-05', 'verified', 'seed', 2, 'Timeline discussion, two numerical problems', 'Read Chapter 2', 'Completed atomic models from Dalton to Bohr.', null),
+  ('ss2', 's-chem', 'f1', '2026-10-12', 'verified', 'seed', 2, 'Aufbau practice, five configurations written', 'Periodic table worksheet', 'Finished electronic configuration; began periodic trends.', '{"keyConcepts":["Aufbau principle","Hund''s rule","Pauli exclusion principle"],"detail":["Orbitals fill from lowest to highest energy.","Electrons occupy degenerate orbitals singly before pairing."],"examples":["Fe: [Ar] 3d6 4s2","Cu: [Ar] 3d10 4s1 (exception)"],"sources":["Faculty-provided slides","Approved textbook: Chemistry Fundamentals, Ch. 3"]}'::jsonb),
+  ('ss3', 's-chem', 'f1', '2026-10-15', 'missed', 'seed', 0, '', '', 'Session not held; faculty on leave.', null),
+  ('ss4', 's-chem', 'f1', '2026-10-19', 'pending', 'seed', 2, '', '', 'Class held but the record has not been verified.', null),
+  ('ss5', 's-chem', 'f1', '2026-10-22', 'verified', 'seed', 2, 'Trend graphs, three worked examples', 'Ionic compound formation exercises', 'Finished periodic trends; introduced ionic bonding.', '{"keyConcepts":["Ionization energy","Electronegativity","Ionic bond formation"],"detail":["Ionization energy increases across a period and decreases down a group.","Ionic bonds form through electron transfer between metals and non-metals."],"examples":["NaCl formation","MgO lattice discussion"],"sources":["Faculty-provided slides","Approved textbook: Chemistry Fundamentals, Ch. 4"]}'::jsonb),
+  ('ss6', 's-math', 'f2', '2026-10-21', 'verified', 'seed', 2, 'Cofactor expansion drills', 'Problem set 6', 'Completed determinants and properties.', null),
+  ('ss7', 's-math', 'f2', '2026-10-23', 'verified', 'seed', 1, 'Characteristic polynomial examples', 'Find eigenvalues of three 2x2 matrices', 'Introduced eigenvalues and the characteristic equation.', '{"keyConcepts":["Characteristic equation","Eigenvalue and eigenvector","det(A − λI) = 0"],"detail":["An eigenvector keeps its direction under the transformation.","Eigenvalues are roots of the characteristic polynomial."],"examples":["A = [[2,1],[1,2]] gives λ = 1, 3"],"sources":["Faculty-provided slides","Approved textbook: Linear Algebra Essentials, Ch. 5"]}'::jsonb),
+  ('ss8', 's-phy', 'f3', '2026-10-22', 'verified', 'seed', 2, 'Young''s double slit demonstration', 'Numericals on fringe width', 'Covered coherence and Young''s double slit.', '{"keyConcepts":["Coherent sources","Path difference","Fringe width β = λD/d"],"detail":["Constructive interference occurs when path difference is an integer multiple of λ."],"examples":["Fringe width for λ = 600 nm"],"sources":["Faculty-provided slides","Approved textbook: University Physics, Ch. 35"]}'::jsonb),
+  ('ss9', 's-cs', 'f4', '2026-10-23', 'verified', 'seed', 3, 'Built a BankAccount class live', 'Implement a Student class', 'Classes, constructors and instance methods.', '{"keyConcepts":["Class vs object","__init__ constructor","Instance methods"],"detail":["Classes bundle data and behaviour.","self refers to the current instance."],"examples":["BankAccount with deposit/withdraw"],"sources":["Faculty-provided slides","Approved reference: Python Docs, Classes tutorial"]}'::jsonb),
+  ('ss10', 's-stat', 'f2', '2026-10-20', 'missed', 'seed', 0, '', '', 'Session not held.', null),
+  ('ss11', 's-cs-h', 'f9', '2026-10-22', 'missed', 'seed', 0, '', '', 'Session not held.', null),
+  ('ss12', 's-stat', 'f2', '2026-10-22', 'pending', 'seed', 2, '', '', 'Awaiting verification.', null);
 
 insert into public.session_topics (session_id, topic_id, pct) values
   ('ss1', 'atomic-models', 100),

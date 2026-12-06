@@ -33,7 +33,7 @@ export function getAiConfig(): AiConfig {
 export function publicStatus() {
   const c = getAiConfig();
   return {
-    endpointsEnabled: Boolean(c.accessToken),
+    endpointsEnabled: Boolean(c.accessToken) || Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL?.trim()),
     openai: { configured: Boolean(c.openaiApiKey), role: "speech-to-text", model: c.transcribeModel },
     gemini: { configured: Boolean(c.geminiApiKey), role: "transcript-analysis", model: c.geminiModel },
   };

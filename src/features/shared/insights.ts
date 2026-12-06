@@ -1,6 +1,7 @@
 import type { Holiday, Session, Subject } from "@/lib/types";
-import { DEMO_TODAY, lessonPlanDates, type SubjectMetrics } from "@/lib/engine";
+import { lessonPlanDates, type SubjectMetrics } from "@/lib/engine";
 import { diffDays, fmtDate } from "@/lib/utils";
+import { todayISO } from "@/lib/clock";
 
 export interface Item { subject: Subject; m: SubjectMetrics }
 export interface Warning { id: string; kind: "overdue" | "missed" | "pace" | "hours" | "exam" | "pending"; severity: "high" | "medium"; subjectId: string; title: string; detail: string }
@@ -12,7 +13,7 @@ export function buildWarnings(items: Item[], sessions: Session[], holidays: Holi
   items.forEach(({ subject: s, m }) => {
     if (m.health === "COMPLETE") return;
     const plan = lessonPlanDates(s, holidays);
-    const overdue = s.topics.filter((t) => t.pct < 100 && (diffDays(plan[t.id], DEMO_TODAY) ?? 0) > 0);
+    const overdue = s.topics.filter((t) => t.pct < 100 && (diffDays(plan[t.id], todayISO()) ?? 0) > 0);
     if (overdue.length) out.push({ id: `od-${s.id}`, kind: "overdue", severity: overdue.length >= 3 ? "high" : "medium", subjectId: s.id, title: `${s.name}: ${overdue.length} topic${overdue.length > 1 ? "s" : ""} behind the lesson plan`, detail: `Oldest: ${overdue[0].name}, planned for ${fmtDate(plan[overdue[0].id])}.` });
     if (m.requiredPace > 0 && m.currentPace < m.requiredPace * 0.85) out.push({ id: `pace-${s.id}`, kind: "pace", severity: m.health === "DANGER" ? "high" : "medium", subjectId: s.id, title: `${s.name}: teaching pace below requirement`, detail: `Delivered ${m.currentPace} h/week; ${m.requiredPace} h/week needed to finish by the target date.` });
     if (m.shortfallHours > 0) out.push({ id: `hrs-${s.id}`, kind: "hours", severity: "high", subjectId: s.id, title: `${s.name}: ${m.shortfallHours} hours short`, detail: `${m.remainingHours} h remain but only ${m.availableHours} h are scheduled before the target date.` });
@@ -22,7 +23,7 @@ export function buildWarnings(items: Item[], sessions: Session[], holidays: Holi
     const s = items.find((i) => i.subject.id === x.subjectId)?.subject;
     if (!s) return;
     if (x.status === "missed") out.push({ id: `ms-${x.id}`, kind: "missed", severity: "high", subjectId: x.subjectId, title: `${s.name}: session missed on ${fmtDate(x.date)}`, detail: x.summary });
-    if (x.status === "pending" && (diffDays(x.date, DEMO_TODAY) ?? 0) >= 2) out.push({ id: `pd-${x.id}`, kind: "pending", severity: "medium", subjectId: x.subjectId, title: `${s.name}: class on ${fmtDate(x.date)} not verified`, detail: "The faculty record is still pending confirmation." });
+    if (x.status === "pending" && (diffDays(x.date, todayISO()) ?? 0) >= 2) out.push({ id: `pd-${x.id}`, kind: "pending", severity: "medium", subjectId: x.subjectId, title: `${s.name}: class on ${fmtDate(x.date)} not verified`, detail: "The faculty record is still pending confirmation." });
   });
   return out.sort((a, b) => (a.severity === b.severity ? 0 : a.severity === "high" ? -1 : 1));
 }
@@ -45,7 +46,7 @@ export function buildWeeklyReport(items: Item[], sessions: Session[]): WeeklyRep
     return { subjectId: s.id, subject: s.name, text: parts.join(" ") };
   });
   const wins = items.filter((i) => i.m.health === "ON_TRACK" || i.m.health === "COMPLETE").slice(0, 3).map((i) => `${i.subject.name} is ${i.m.health === "COMPLETE" ? "complete" : `on track (buffer ${i.m.bufferRatio})`}.`);
-  return { generatedFor: DEMO_TODAY, headline, recommendations, wins, highest };
+  return { generatedFor: todayISO(), headline, recommendations, wins, highest };
 }
 
 /** Illustrative weekly delivery series (deterministic wobble around the average pace). Labelled as mock in the UI. */

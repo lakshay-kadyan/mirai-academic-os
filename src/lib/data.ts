@@ -1,7 +1,7 @@
 import type { AppState, Batch, Campus, Faculty, Holiday, LectureNotes, Persona, Role, Session, Slot, Subject, Topic } from "./types";
 import { slug } from "./utils";
 
-export const DEMO_NOW = "14:10"; // simulated clock so "active class" is deterministic
+export { DEMO_NOW } from "@/lib/clock"; // moved to clock.ts
 export const SEMESTER_LABEL = "Autumn 2026";
 
 export const PERSONAS: Record<Role, Persona> = {

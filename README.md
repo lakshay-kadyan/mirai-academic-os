@@ -1,153 +1,242 @@
-# Mirai Academic OS
 
-**AI-Powered Academic Operating System for Mirai School of Technology.**
-One connected workflow links the planned curriculum to verified classroom delivery, student practice, and a clear forecast for management, so every course can be seen finishing on time before the exam finds out.
+# 🎓 Mirai Academic Course Progression Tracker
 
-```
-Plan → Teach → Capture → Verify → Measure → Learn → Practice → Predict
-```
+An AI-powered academic monitoring and course progression management system developed for **Mirai School of Technology**.
 
-## Team
+The platform helps monitor classroom teaching progress, track syllabus completion, compare planned academic schedules with actual teaching activities, and identify potential academic delays using AI.
 
-| Member | Role | Responsibility |
-|---|---|---|
-| **Lakshay** | Team Leader and Backend | Project lead; Supabase database, authentication, access rules (row-level security), server setup |
-| **Rochna** | Frontend | User interface for the four role experiences, dashboards and design |
-| **Manthan** | AI Integration | Speech-to-text and lecture analysis with Gemini, AI endpoints and safeguards |
+---
 
-## What it does
+## 👨‍💻 Developed By
 
-Four role-based experiences, each with a dark, premium interface:
+**Lakshay Kadyan**
 
-| Role | What they can do |
+B.Tech – Artificial Intelligence & Machine Learning  
+Mirai School of Technology, Jaipur
+
+---
+
+## 🚀 Project Overview
+
+The Mirai Academic Course Progression Tracker is designed to bring transparency and efficiency to academic progress monitoring.
+
+Instead of relying entirely on manual updates, the system uses lecture transcription and AI-powered analysis to understand what topics have been taught during classroom sessions.
+
+It compares actual teaching progress against the planned syllabus and academic schedule, helping faculty and administrators identify delays and take corrective action.
+
+### 🎯 Main Objectives
+
+- Monitor real-time academic teaching progress.
+- Track subject-wise and topic-wise syllabus completion.
+- Automate lecture transcription and topic identification.
+- Compare planned teaching schedules with actual progress.
+- Identify potential syllabus completion delays.
+- Provide academic insights to faculty, students, and administrators.
+
+---
+
+## ✨ Key Features
+
+### 1. Academic Progress Tracking
+- Subject-wise syllabus tracking.
+- Topic-wise completion monitoring.
+- Planned vs. actual teaching progress.
+- Academic session management.
+
+### 2. AI-Powered Lecture Analysis
+- Lecture audio capture through faculty microphone.
+- Speech-to-text transcription.
+- AI-based identification of topics discussed.
+- Suggested topic completion based on lecture content.
+- Faculty verification before updating official progress.
+
+### 3. Academic Monitoring
+- Monitor syllabus completion.
+- Identify teaching delays.
+- Track upcoming academic events.
+- Estimate potential syllabus completion timelines.
+
+### 4. Role-Based Access
+- **Admin:** Overall academic and system management.
+- **Manager:** Campus-level academic monitoring.
+- **Faculty:** Manage assigned subjects and verify teaching progress.
+- **Student:** View academic progress and relevant course information.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
 |---|---|
-| **Admin / Program Manager** | Institution-wide overview, campus and batch setup, faculty management, curriculum and lesson plans, weekly timetable with clash detection, holidays, CSV import and export |
-| **Campus Manager** | Course health for their campus, faculty progress, warnings, subject detail and weekly report |
-| **Faculty** | Log classes by voice or text, review and verify each session record, history of sessions |
-| **Student** | Verified lecture notes, practice quizzes, exam readiness |
+| Next.js | Frontend development |
+| TypeScript | Type-safe frontend development |
+| Python | Backend development |
+| FastAPI | Backend API development |
+| Supabase | Backend infrastructure |
+| PostgreSQL | Relational database |
+| Supabase Auth | User authentication |
+| Supabase Storage | File and document storage |
+| Row Level Security (RLS) | Database access control |
+| Claude API | AI-powered lecture and content analysis |
+| Speech-to-Text API | Audio transcription |
+| Git & GitHub | Version control |
 
-### Academic health engine
+---
 
-Course status is calculated by fixed, deterministic rules, not by AI, so the numbers are consistent and checkable:
+## 🧠 AI Integration
 
-| Status | Meaning |
-|---|---|
-| **ON TRACK** | Buffer ratio of 1.15 or more |
-| **TIGHT** | Buffer ratio of 1.00 or more |
-| **DANGER** | Buffer ratio below 1.00 |
-| **COMPLETE** | All topics finished |
+AI is used to assist in understanding classroom teaching activities.
 
-The engine uses topic progress, remaining teaching hours from the timetable, holidays and the target date (`src/lib/engine.ts`).
+### How AI Works
 
-### AI assist (Gemini)
+1. Faculty records a classroom lecture using the microphone.
+2. Recorded audio is processed through a Speech-to-Text API.
+3. The generated transcript is sent for AI analysis.
+4. The AI identifies topics and suggests relevant syllabus progress.
+5. Faculty reviews and verifies the suggested topics.
+6. After approval, the backend updates the academic records.
+7. The system calculates actual syllabus progress against the planned schedule.
 
-- **Transcription:** a faculty recording is converted to text (`POST /api/ai/transcribe`).
-- **Analysis:** the transcript is matched against the syllabus and suggests which topics were taught and how far (`POST /api/ai/analyze`).
-- **AI only suggests.** Every suggestion is marked `ai_suggestion` and unverified. Nothing changes course progress until a faculty member reviews and confirms it. Quoted evidence is checked against the real transcript, unknown topics are discarded, and topics that were only mentioned never become progress.
+**Important:** AI suggestions do not directly modify official academic completion records. Faculty verification is required.
 
-## Tech stack
+---
 
-- **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Recharts, Lucide icons
-- **Backend:** Supabase (PostgreSQL, Auth, row-level security), `@supabase/supabase-js`
-- **AI:** Google Gemini via `@google/genai` (OpenAI Whisper is supported as an optional transcription provider), request validation with `zod`
+## 🗄️ Database & Backend
 
-## Two modes
+The project uses **Supabase** as its backend infrastructure.
 
-The app runs in one of two modes, chosen by environment variables:
+Supabase provides:
 
-- **Local demo** (no Supabase variables): sample data stored in the browser, demo role switcher. Good for a quick look.
-- **Supabase mode** (both Supabase variables set): real sign-in, data stored in your database, and what each person can see and change is enforced by the database.
+- PostgreSQL database.
+- User authentication.
+- Secure data access through Row Level Security (RLS).
+- File and document storage.
+- Backend database operations.
 
-## Getting started
+### Main Database Tables
 
-Requirements: Node.js 20 or newer and npm.
+- `campuses`
+- `batches`
+- `faculty`
+- `subjects`
+- `topics`
+- `slots`
+- `holidays`
+- `sessions`
+- `session_topics`
+- `notifications`
+- `quiz_attempts`
+- `notification_reads`
+- `profiles`
 
-```bash
-npm install
-cp .env.example .env.local     # then fill in the values (see below)
-npm run dev                    # http://localhost:3000
+These tables help organize academic information, users, teaching sessions, syllabus topics, and notifications.
+
+---
+
+## ⚙️ System Workflow
+
+```text
+       ACADEMIC PLANNING
+              |
+              v
+     Planned Syllabus & Schedule
+              |
+              v
+       CLASSROOM TEACHING
+              |
+              v
+      Faculty Microphone
+              |
+              v
+       Audio Processing
+              |
+              v
+       Speech-to-Text
+              |
+              v
+        AI ANALYSIS
+              |
+              v
+    Topic Identification
+              |
+              v
+      Faculty Verification
+              |
+              v
+      Database Update
+              |
+              v
+     Progress Calculation
+              |
+              v
+     Academic Monitoring
+              |
+              v
+   Delay Prediction & Insights
 ```
 
-### Environment variables (`.env.local`, never commit real values)
+---
 
-| Variable | Purpose |
-|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL (public) |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Your Supabase publishable key (public). `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` also works |
-| `GEMINI_API_KEY` | Gemini key, server only |
-| `GEMINI_MODEL` | Analysis model, for example `gemini-flash-latest` |
-| `TRANSCRIBE_PROVIDER` | `gemini` (or `openai`) |
-| `GEMINI_TRANSCRIBE_MODEL` | Transcription model, for example `gemini-flash-latest` |
-| `AI_ACCESS_TOKEN` | Long random string that protects the AI endpoints (temporary until AI calls use the signed-in Supabase session) |
+## 🔐 Security
 
-Only the two `NEXT_PUBLIC_SUPABASE_*` values may reach the browser. Never put the Supabase service-role key, the Gemini key or the AI token in a `NEXT_PUBLIC_` variable.
+- Supabase Authentication for user management.
+- Role-based access control.
+- PostgreSQL Row Level Security (RLS).
+- Restricted access to academic information.
+- Faculty verification before official progress updates.
+- Audio files are processed temporarily and deleted after transcription, according to the configured workflow.
 
-## Database setup (Supabase)
+---
 
-Use a new, empty Supabase project. Full instructions are in [`docs/SUPABASE_SETUP.md`](docs/SUPABASE_SETUP.md). In short, in the Supabase SQL Editor run these in order:
+## 📂 Project Structure
 
-1. [`supabase/schema.sql`](supabase/schema.sql): creates the 13 tables, access rules and the `confirm_session` function
-2. [`supabase/seed.sql`](supabase/seed.sql): loads sample data (3 campuses, 4 batches, 11 faculty, 14 subjects, 138 topics, 12 sessions)
-3. Create users under Authentication, then run [`supabase/link-users.sql`](supabase/link-users.sql) to give each user a role
-
-`schema.sql` refuses to run if a table with one of its names already exists and was not created by this app, so it will not overwrite other data.
-
-### Who can see and change what (enforced by the database)
-
-- **Admin:** everything
-- **Manager:** their own campus
-- **Faculty:** their own subjects; they confirm sessions only for those subjects
-- **Student:** their own batch, verified sessions only, and their own quiz attempts
-- Students read teacher names through a limited view with no emails or capacity
-- Topic progress only ever goes up, and nobody can change their own role from the app
-
-## Testing
-
-```bash
-npm run test:ai                                                   # offline AI tests, no keys or network
-TEST_PASSWORD='<user password>' node --env-file=.env.local scripts/test-db.mjs   # live database checks for all four roles
-node --env-file=.env.local scripts/test-ai.mjs live               # checks the Gemini key and model
-node --env-file=.env.local scripts/test-ai.mjs transcribe <file>  # voice to text (WAV or MP3)
-node --env-file=.env.local scripts/test-ai.mjs analyze            # lecture analysis
+```text
+mirai-academic-course-tracker/
+│
+├── frontend/
+│   ├── components/
+│   ├── pages/
+│   ├── public/
+│   └── ...
+│
+├── backend/
+│   ├── main.py
+│   ├── routes/
+│   ├── services/
+│   └── ...
+│
+├── database/
+│   └── schema.sql
+│
+├── README.md
+└── .gitignore
 ```
 
-More detail on the AI endpoints, limits and privacy is in [`docs/AI_SETUP.md`](docs/AI_SETUP.md).
+*The directory structure above is illustrative; update it to match the actual repository.*
 
-## Project structure
+---
 
-```
-src/
-  app/                 Pages and API routes (login, role dashboards, /api/ai/*)
-  components/          Shared UI, app shell, lecture recorder
-  features/            admin, manager, faculty, student screens
-  lib/                 Types, sample data, health engine, store, Supabase client
-  server/ai/           Server-only Gemini/OpenAI code (config, guard, transcribe, analyze)
-supabase/              schema.sql, seed.sql, link-users.sql
-scripts/               Test and seed-generation scripts
-docs/                  AI and Supabase setup guides
-```
+## 🔮 Future Enhancements
 
-## Status
+- Advanced academic performance analytics.
+- Improved syllabus completion predictions.
+- Automated academic intervention recommendations.
+- Student performance insights.
+- Question banks and personalized practice recommendations.
+- More detailed academic dashboards.
 
-| Area | State |
-|---|---|
-| Four role interfaces and health engine | Done |
-| Supabase database, login and role-based access | Done, with a live test script |
-| Gemini transcription and analysis endpoints | Done, verified from the command line |
-| Connecting the Log Class screen to the AI endpoints | In progress. The screen still uses the built-in sample parser |
-| Real-date clock | In progress. The dashboards use a fixed demo date of 12 Oct 2026 |
-| Deployment | Not started |
+---
 
-## Known limits and notes
+## 🎯 Project Vision
 
-- Gemini transcription accepts about 14 MB of audio per clip. Longer lectures need to be split.
-- Gemini can invent text for silent audio, which is why faculty always review before anything is saved.
-- The free Gemini tier may use submitted content to improve Google products. Use a paid, billing-enabled project and get recording consent before using real lectures.
-- Rate limiting is held in server memory and is not shared across several server instances.
-- Users are created by an administrator in Supabase. There is no sign-up screen yet.
+The vision is to build a smarter academic ecosystem where teaching progress is measurable, academic delays are identified early, and institutions can make better decisions using real-time data and AI-assisted insights.
 
-## Security
+---
 
-- Secrets live only in `.env.local`, which is git-ignored. `.env.example` contains placeholders only.
-- AI keys are used only on the server and are never returned to the browser or written to logs.
-- Audio is processed in memory and is not stored. Transcripts are not logged.
+## 📜 License
+
+This project is developed for academic and educational purposes at Mirai School of Technology.
+
+---
+
+**Built with ❤️ by Lakshay Kadyan**

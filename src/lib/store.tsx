@@ -58,6 +58,9 @@ function reducer(st: AppState, a: Action): AppState {
   }
 }
 
+/** Tables whose changes should refresh the screen. Supabase only sends a person the rows their role may read. */
+const LIVE_TABLES = ["sessions", "session_topics", "topics", "subjects", "slots", "holidays", "notifications"] as const;
+
 export type SignInResult = { role: Role } | { error: string };
 interface Ctx {
   state: AppState; ready: boolean; cloud: boolean;
@@ -115,6 +118,31 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       refresh().catch(() => undefined);
     });
   }, [refresh]);
+
+  // Live updates: when someone changes data (for example a faculty member verifies a class), refresh what this person can see.
+  // Supabase Realtime sends the change instantly. Coming back to the tab and a slow timer are a safety net if Realtime is off.
+  const signedIn = state.loggedIn;
+  const roleRef = useRef(state.role);
+  useEffect(() => { roleRef.current = state.role; }, [state.role]);
+  useEffect(() => {
+    if (!CLOUD || !signedIn) return;
+    let alive = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const sync = () => { clearTimeout(timer); timer = setTimeout(() => { if (alive) refresh().catch(() => undefined); }, 600); }; // groups a burst of changes into one refresh
+    const client = getSupabase();
+    const channel = client.channel("mirai-live");
+    for (const table of LIVE_TABLES) {
+      channel.on("postgres_changes", { event: "*", schema: "public", table }, (payload) => {
+        if (table === "sessions" && payload.eventType === "INSERT" && roleRef.current !== "faculty") toastRef.current("info", "A new class record was just verified.");
+        sync();
+      });
+    }
+    channel.subscribe();
+    const onVisible = () => { if (document.visibilityState === "visible") sync(); };
+    document.addEventListener("visibilitychange", onVisible);
+    const poll = setInterval(() => { if (document.visibilityState === "visible") sync(); }, 45_000);
+    return () => { alive = false; clearTimeout(timer); clearInterval(poll); document.removeEventListener("visibilitychange", onVisible); void client.removeChannel(channel); };
+  }, [signedIn, refresh]);
 
   const metrics = useMemo(() => Object.fromEntries(state.subjects.map((s: Subject) => [s.id, computeMetrics(s, state.holidays)])), [state.subjects, state.holidays]);
   const v = useMemo<Ctx>(() => ({

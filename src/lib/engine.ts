@@ -2,7 +2,8 @@ import type { Health, Holiday, Slot, Subject, Topic } from "./types";
 import { addDays, clamp, diffDays, parseISO, round, weekday } from "./utils";
 
 /** Fixed "today" keeps the demo deterministic. Swap for real clock when a backend exists. */
-export const DEMO_TODAY = "2026-10-12";
+import { todayISO } from "@/lib/clock";
+export { DEMO_TODAY } from "@/lib/clock"; // kept for older imports; prefer todayISO()
 export const ON_TRACK_MIN = 1.15;
 export const TIGHT_MIN = 1.0;
 
@@ -35,7 +36,7 @@ export function scheduledHours(slots: Slot[], from: string, to: string, holidays
 export const healthFromBuffer = (ratio: number | null, complete: boolean): Health =>
   complete ? "COMPLETE" : ratio === null || ratio < TIGHT_MIN ? "DANGER" : ratio < ON_TRACK_MIN ? "TIGHT" : "ON_TRACK";
 
-export function computeMetrics(subject: Subject, holidays: Holiday[], today = DEMO_TODAY): SubjectMetrics {
+export function computeMetrics(subject: Subject, holidays: Holiday[], today = todayISO()): SubjectMetrics {
   const warnings: string[] = [];
   const topics = subject.topics;
   const plannedHours = topics.reduce((s, t) => s + safe(t.plannedHours), 0);

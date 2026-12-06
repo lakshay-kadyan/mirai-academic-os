@@ -6,16 +6,25 @@ import { Providers } from "@/components/Providers";
 
 export const metadata: Metadata = {
   title: "Mirai Academic OS",
-  description: "AI-Powered Academic Operating System — Mirai School of Technology (frontend prototype)",
+  description: "Academic Operating System for Mirai School of Technology, Jagannath University campus",
 };
+
+const THEME_INIT_SCRIPT = `(function(){try{var p=localStorage.getItem("mirai-theme");var t=(p==="dark"||p==="light")?p:(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
       className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-app text-slate-200"><Providers>{children}</Providers></body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-full flex flex-col bg-app text-text-2">
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

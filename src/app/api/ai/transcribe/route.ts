@@ -1,4 +1,4 @@
-import { guard } from "@/server/ai/guard";
+import { guardUser } from "@/server/ai/guard";
 import { MAX_AUDIO_BYTES } from "@/server/ai/audio";
 import { AiError } from "@/server/ai/errors";
 import { fail, ok } from "@/server/ai/http";
@@ -6,11 +6,14 @@ import { transcribeAudio } from "@/server/ai/transcribe";
 
 /**
  * POST multipart/form-data: `audio` (file, required), `language` (optional ISO-639-1).
- * Requires `Authorization: Bearer <AI_ACCESS_TOKEN>`. Speech-to-text only; no progress decisions, no database.
+ * Requires `Authorization: Bearer <signed-in Supabase access token>` (faculty/admin) or the server's AI_ACCESS_TOKEN. Speech-to-text only; no progress decisions, no database.
  */
+// Audio is sent in short parts (the browser splits long recordings). Allow time for the speech model.
+export const maxDuration = 60;
+
 export async function POST(req: Request) {
   try {
-    guard(req, "transcribe", 10);
+    await guardUser(req, "transcribe", 30);
     if (!(req.headers.get("content-type") ?? "").toLowerCase().startsWith("multipart/form-data"))
       throw new AiError("invalid_request", 400, "Send multipart/form-data with an \"audio\" file field.");
     if (Number(req.headers.get("content-length") ?? 0) > MAX_AUDIO_BYTES + 1_000_000)

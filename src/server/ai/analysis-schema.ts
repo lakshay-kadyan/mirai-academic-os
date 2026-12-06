@@ -4,7 +4,7 @@ import { z } from "zod";
 export const AnalyzeRequestSchema = z.object({
   transcript: z.string().trim().min(20, "transcript is too short to analyze").max(200_000),
   subjectName: z.string().trim().max(200).optional(),
-  syllabusTopics: z.array(z.object({ id: z.string().min(1).max(64), name: z.string().min(1).max(200), unit: z.string().max(200).optional() })).max(300).optional(),
+  syllabusTopics: z.array(z.object({ id: z.string().min(1).max(64), name: z.string().min(1).max(200), unit: z.string().max(200).optional(), currentPct: z.number().min(0).max(100).optional() })).max(300).optional(),
   syllabusText: z.string().max(100_000).optional(),
 });
 export type AnalyzeRequest = z.infer<typeof AnalyzeRequestSchema>;

@@ -2,13 +2,15 @@ import "server-only";
 
 export type Provider = "openai" | "gemini";
 export type AiErrorCode =
-  | "disabled" | "unauthorized" | "rate_limited_local" | "invalid_request" | "not_configured"
+  | "disabled" | "unauthorized" | "forbidden" | "rate_limited_local" | "invalid_request" | "not_configured"
   | "audio_too_large" | "unsupported_audio"
   | "provider_auth" | "rate_limited" | "quota_exhausted" | "model_unavailable" | "provider_rejected"
   | "provider_timeout" | "provider_unavailable" | "invalid_model_output" | "empty_response" | "internal_error";
 
 /** Every error that can reach a client. Messages are static and never contain provider text (which may echo key fragments). */
 export class AiError extends Error {
+  /** Non-secret diagnostic (upstream status and error class only). Logged on the server, never sent to clients. */
+  detail?: string;
   constructor(public code: AiErrorCode, public status: number, message: string, public provider?: Provider, public retryAfterSeconds?: number) {
     super(message);
     this.name = "AiError";
@@ -42,7 +44,26 @@ export function fromProviderError(err: unknown, provider: Provider, kind: "audio
     return kind === "audio"
       ? new AiError("unsupported_audio", 415, "The provider could not decode this audio. Use mp3, mp4, m4a, wav, webm, ogg or flac.", provider)
       : new AiError("provider_rejected", 502, `${name(provider)} rejected the request.`, provider);
-  if (status === undefined || status >= 500)
-    return new AiError("provider_unavailable", 502, `${name(provider)} is unavailable or unreachable. Try again later.`, provider);
-  return new AiError("internal_error", 500, "Unexpected error while calling the provider.", provider);
+  if (status === undefined || status >= 500) {
+    const x = new AiError("provider_unavailable", 502, `${name(provider)} is unavailable or unreachable. Try again later.`, provider);
+    x.detail = `upstream status=${status ?? "none"} error=${n || "unknown"}`;
+    return x;
+  }
+  const x = new AiError("internal_error", 500, "Unexpected error while calling the provider.", provider);
+  x.detail = `upstream status=${status} error=${n || "unknown"}`;
+  return x;
+}
+
+/** Temporary upstream failures (overloaded model, dropped connection) are worth one more try. Timeouts and 504s are not retried: they would only double the wait. */
+export async function retryTransient<T>(fn: () => Promise<T>, attempts = 2): Promise<T> {
+  for (let i = 1; ; i++) {
+    try { return await fn(); }
+    catch (err) {
+      const e = (err ?? {}) as { status?: unknown; name?: unknown; message?: unknown };
+      const timedOut = /timeout|abort/i.test(String(e.name ?? "")) || /timed out|timeout/i.test(String(e.message ?? ""));
+      const transient = !timedOut && (e.status === undefined || (typeof e.status === "number" && [500, 502, 503].includes(e.status)));
+      if (i >= attempts || !transient) throw err;
+      await new Promise((r) => setTimeout(r, 1200 * i));
+    }
+  }
 }

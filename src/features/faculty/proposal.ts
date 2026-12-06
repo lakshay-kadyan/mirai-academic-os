@@ -7,6 +7,8 @@ export const SAMPLE_UPDATE = "Today I completed ionic bonding and started covale
 export interface Draft {
   id?: string; subjectId: string; date: string; hours: number; topics: { topicId: string; pct: number }[];
   activities: string; homework: string; homeworkSuggested?: boolean; source: Session["source"]; transcript: string; explained: string[];
+  /** Set when the draft was suggested by the AI. Shown to the faculty member while they verify. */
+  ai?: { summary: string; flags: string[]; otherTopics?: string[] };
 }
 
 const NUM: Record<string, string> = { one: "One", two: "Two", three: "Three", four: "Four", five: "Five", six: "Six" };
